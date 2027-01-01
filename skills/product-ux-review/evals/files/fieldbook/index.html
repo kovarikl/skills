@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fieldbook</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header>
+      <strong>Fieldbook</strong>
+      <nav aria-label="Main">
+        <a href="#/bookings">Bookings</a>
+        <a href="#/new">New booking</a>
+        <a href="#/team">Team</a>
+      </nav>
+      <span id="user"></span>
+    </header>
+    <main id="main"></main>
+    <p id="status" role="status"></p>
+    <script src="config.js"></script>
+    <script src="store.js"></script>
+    <script src="app.js"></script>
+    <script src="bookings.js"></script>
+    <script src="team.js"></script>
+    <script>startApp();</script>
+  </body>
+</html>

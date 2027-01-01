@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product UX Review"
+  short_description: "Review real app journeys, UX copy and source code"
+  default_prompt: "Use $product-ux-review to review this application and confirm the target and focus where needed."
