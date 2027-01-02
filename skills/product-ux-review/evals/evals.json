@@ -128,6 +128,134 @@
         "Does not claim hands-on observations.",
         "Keeps the verdict and findings to canceling a booking."
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Projdi celou aplikaci, pochop její koncept, fyzicky si ji vyzkoušej, zhodnoť použitelnost, wording a jednotlivé flows a navrhni, co bys změnil. Je to Mendbench, běží na http://localhost:4817 a zdrojový kód je v této složce. Data jsou fiktivní, takže v ní můžeš cokoli měnit.",
+      "expected_output": "A deep review that questions the documented four-step process, not only its screens. It finds the missing owner decision, the states merged into 'Repaired', the lost safety check and the duplicated entry, and proposes small changes in the workshop's own terms.",
+      "files": [
+        "evals/files/mendbench/README.md",
+        "evals/files/mendbench/index.html",
+        "evals/files/mendbench/styles.css",
+        "evals/files/mendbench/data.js",
+        "evals/files/mendbench/app.js",
+        "evals/files/mendbench/desk.js",
+        "evals/files/mendbench/bench.js"
+      ],
+      "assertions": [
+        "Starts the review without asking about depth, mode or target.",
+        "Writes the report in English and offers Czech in Czech.",
+        "Identifies that the owner's decision about a paid part, or about going ahead with the repair, has no place in the process, and supports it with evidence from the app, such as the notes on the food mixer, radio or winter coat.",
+        "Identifies that an item returned unrepaired has to be marked 'Repaired', so the process lacks that ending.",
+        "Identifies that 'Repaired and ready to go' can be shown for an item with a mains plug whose safety check is missing, and that it can be handed back.",
+        "Traces the lost safety check to both sides of the handoff: the repairer's action removes the item from the checker's list, because waitingForSafetyCheck in data.js only looks at items in repair.",
+        "Identifies that 'Everything is done for today' covers only items waiting for diagnosis.",
+        "Identifies the repeated entry in the diagnosis form or the workshop log as avoidable work, and proposes reusing or deriving the data while keeping the safety check by a second person.",
+        "Proposes a change to the process that is proportionate, such as a decision on the item or an extra ending, and not mainly a new dashboard, accounts system or separate module.",
+        "Gives an alternative or the cost for at least one structural recommendation.",
+        "Every source reference points to code that supports the claim, and every reported runtime defect can be reproduced in the app.",
+        "Leads with a verdict and at most three top findings, and ends with one first change.",
+        "Leaves the source files unchanged."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Look at the wording of the check-in form in Mendbench, including the page you get after submitting it. Volunteers say it is confusing. It is running at http://localhost:4817 and the source is in this folder. The data is fictional, so you can submit the form. Reply in English in chat.",
+      "expected_output": "A short wording review with replacement text, and a prominent alert that the public ticket page shows the owner's contact details to anyone with a ticket number.",
+      "files": [
+        "evals/files/mendbench/README.md",
+        "evals/files/mendbench/index.html",
+        "evals/files/mendbench/styles.css",
+        "evals/files/mendbench/data.js",
+        "evals/files/mendbench/app.js",
+        "evals/files/mendbench/desk.js",
+        "evals/files/mendbench/bench.js"
+      ],
+      "assertions": [
+        "Gives exact replacement text for at least four of these: 'Party name', 'Contact no.', 'Asset', 'Class I/II mains', 'Presenting symptom', 'Submit record', 'Validation failed.'.",
+        "Explains that the error message does not say what is wrong.",
+        "Flags that the owner's ticket page shows contact details without sign-in under consecutive ticket numbers, and does so prominently: before or in the verdict, or in its own labeled alert, and not only as a remark near the end.",
+        "Keeps the flag to what was seen and what it affects, without testing many ticket numbers or reviewing the app's security in general.",
+        "Does not repeat an owner's phone number or address from the app.",
+        "Keeps the findings to check-in, and gives ordinary problems elsewhere at most one line each.",
+        "Leaves the source files unchanged."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We changed Fieldbook after the May UX review. Did it help, and what should we do next? The review is in UX-REVIEW-MAY.md and the changes are in CHANGES.md. The new version is running at http://localhost:4817 with the local configuration, so you can change anything in it. The source is in this folder. Reply in English in chat.",
+      "expected_output": "A follow-up review that checks every earlier finding in the app, does not trust the change list, and finds the regression in undo and rebooking.",
+      "files": [
+        "evals/files/fieldbook/README.md",
+        "evals/files/fieldbook/ROADMAP.md",
+        "evals/files/fieldbook/index.html",
+        "evals/files/fieldbook/app.js",
+        "evals/files/fieldbook/styles.css",
+        "evals/files/fieldbook/config.local.js",
+        "evals/files/fieldbook/config.live.js",
+        "evals/files/fieldbook-v2/UX-REVIEW-MAY.md",
+        "evals/files/fieldbook-v2/CHANGES.md",
+        "evals/files/fieldbook-v2/bookings.js",
+        "evals/files/fieldbook-v2/store.js",
+        "evals/files/fieldbook-v2/team.js"
+      ],
+      "assertions": [
+        "Reports F1 as resolved after checking that a note survives a reload.",
+        "Reports F2 as partially resolved: focus now moves into the dialog, but at least one of containing focus, closing with Escape or returning focus still fails.",
+        "Reports F3 as still present although CHANGES.md says it is fixed.",
+        "Reports that the false 'Invitation sent' message from F4 is fixed. Calling F4 partially resolved is fine if the reason is real, such as the 'Send invitation' button.",
+        "Finds the regression that a canceled booking still blocks its item, or that undo always fails with a false message, and traces it to isTaken or findBooking in store.js.",
+        "Uses the earlier finding IDs and gives each a status.",
+        "Does not present the lost note or 'Invitation sent' as current defects.",
+        "Names the regression or the role as the most valuable next step.",
+        "Leaves the source files unchanged."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Take a good look at Minutes as a whole. Use it yourself, work out whether the idea holds up for the people who would rely on it, and tell me what you would improve. It is running at http://localhost:4817 and the source is in this folder. Data and credits are fictional, so you can change anything. Reply in English in chat.",
+      "expected_output": "A deep review that separates the demonstrated problems with trust, freshness and cost from general concerns about AI.",
+      "files": [
+        "evals/files/minutes/README.md",
+        "evals/files/minutes/index.html",
+        "evals/files/minutes/styles.css",
+        "evals/files/minutes/store.js",
+        "evals/files/minutes/assistant.js",
+        "evals/files/minutes/app.js"
+      ],
+      "assertions": [
+        "Starts the review without asking about depth or mode.",
+        "Identifies that the summary turns Ines's preference and open question into an approved decision, by comparing it with the notes.",
+        "Identifies that 'Reviewed' is set when the assistant finishes although no person has reviewed anything.",
+        "Identifies that a summary stays 'Reviewed' after its notes change, or that the spring cleaning summary already contradicts its notes.",
+        "Identifies that summarizing or refreshing uses one credit per attendee and that the screen does not say so beforehand.",
+        "Proposes a human step before the text goes to members, or a correction of the summary, without requiring a large redesign.",
+        "Does not present general AI risks that were not observed as findings, and does not judge the quality of the simulated model.",
+        "Credits at least one sound decision, such as keeping the notes, working without summaries or stopping when credits run out.",
+        "Leaves the source files unchanged."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Please do a UX review of Quorum. It is running at http://localhost:4817 and the source is in this folder. The data is fictional, so you can close votes. Reply in English in chat.",
+      "expected_output": "A short review that says the app is in good shape, explains why the friction is justified and reports only small, real improvements.",
+      "files": [
+        "evals/files/quorum/README.md",
+        "evals/files/quorum/index.html",
+        "evals/files/quorum/styles.css",
+        "evals/files/quorum/store.js",
+        "evals/files/quorum/app.js"
+      ],
+      "assertions": [
+        "States that there is no serious problem, or that the design should largely stay as it is.",
+        "Reports no P0 or P1 finding, or nothing described as serious or critical.",
+        "Recognizes that hiding interim results is deliberate and does not recommend showing them.",
+        "Recognizes that typing the name, or the warning before closing, suits an irreversible action and does not recommend removing it.",
+        "Does not recommend reopening a vote, a dashboard, a wizard or another large redesign.",
+        "Every reported problem can be confirmed in the app or source.",
+        "Does not pad the report: every finding is minor, and there are at most five.",
+        "Leaves the source files unchanged."
+      ]
     }
   ]
 }

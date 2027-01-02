@@ -1,5 +1,6 @@
 """Tests for the eval app server."""
 
+import re
 import subprocess
 import sys
 import unittest
@@ -12,9 +13,9 @@ SERVE = Path(__file__).resolve().parent.parent / "evals" / "serve.py"
 
 
 class ServeTest(unittest.TestCase):
-    def start(self, config):
+    def start(self, config, app="fieldbook"):
         process = subprocess.Popen(
-            [sys.executable, str(SERVE), "--config", config, "--port", "0"],
+            [sys.executable, str(SERVE), "--app", app, "--config", config, "--port", "0"],
             stdout=subprocess.PIPE, text=True,
         )
         self.addCleanup(process.stdout.close)
@@ -43,6 +44,25 @@ class ServeTest(unittest.TestCase):
             self.post(url)
         caught.exception.close()
         self.assertEqual(caught.exception.code, 404)
+
+    def test_every_app_serves_its_page(self):
+        for app in ("fieldbook", "fieldbook-v2", "mendbench", "minutes", "quorum"):
+            with self.subTest(app=app):
+                _, url = self.start("local", app)
+                with urllib.request.urlopen(url, timeout=5) as response:
+                    page = response.read().decode()
+                scripts = re.findall(r'src="([^"]+)"', page)
+                self.assertTrue(scripts, "the app's page was not served")
+                for script in scripts:
+                    with urllib.request.urlopen(f"{url}/{script}", timeout=5) as response:
+                        self.assertEqual(response.status, 200)
+
+    def test_revised_app_overrides_only_its_own_files(self):
+        _, url = self.start("local", "fieldbook-v2")
+        with urllib.request.urlopen(f"{url}/team.js", timeout=5) as response:
+            self.assertIn(b"saved as a draft", response.read())
+        with urllib.request.urlopen(f"{url}/app.js", timeout=5) as response:
+            self.assertIn(b"function route", response.read())
 
     def test_parallel_requests_are_not_reset(self):
         _, url = self.start("local")

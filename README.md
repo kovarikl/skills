@@ -11,7 +11,7 @@ Every skill follows the open [Agent Skills specification](https://agentskills.io
 
 | Skill | Description |
 | --- | --- |
-| [product-ux-review](skills/product-ux-review/) | Review an app hands-on, from source, or both, for usability, end-to-end flows, wording and accessibility, with prioritized fixes. |
+| [product-ux-review](skills/product-ux-review/) | Review an app hands-on, from source, or both, for product fit, usability, end-to-end flows, wording and accessibility, with prioritized fixes. |
 
 ## Installation
 

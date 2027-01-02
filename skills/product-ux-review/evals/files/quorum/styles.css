@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1d2a26; background: #f6f7f4; }
+header { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 1rem; background: #fff; border-bottom: 1px solid #cfd6d1; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+a { color: #14523f; }
+nav a[aria-current] { font-weight: 700; }
+main, #status { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.15rem; margin: 0; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.cards li { padding: 1rem; background: #fff; border: 1px solid #cfd6d1; border-radius: 0.5rem; }
+form { display: grid; gap: 0.5rem; margin: 0.75rem 0; }
+input, select, button { font: inherit; min-height: 2.75rem; padding: 0.5rem 0.75rem; border: 1px solid #66756e; border-radius: 0.375rem; }
+input, select { width: 100%; background: #fff; color: inherit; }
+button { background: #fff; color: #14523f; cursor: pointer; }
+button[type="submit"] { justify-self: start; background: #14523f; color: #fff; }
+.danger { background: #9b2226; color: #fff; }
+.error { margin: 0; color: #9b2226; }
+:focus-visible { outline: 3px solid #1f6feb; outline-offset: 2px; }
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / 50%); }
+.dialog { max-width: 24rem; padding: 1.25rem; background: #fff; border-radius: 0.5rem; }
+.dialog button { margin: 0 0.5rem 0.5rem 0; }
+h3 { font-size: 1.05rem; margin: 0; }
+section { margin-bottom: 2rem; }
+dialog { width: min(28rem, calc(100vw - 2rem)); border: 0; border-radius: 0.5rem; padding: 1.25rem; }
+dialog::backdrop { background: rgb(0 0 0 / 50%); }
+dialog form { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.actions .danger { background: #9b2226; }

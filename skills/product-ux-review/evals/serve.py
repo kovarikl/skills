@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Serve the Fieldbook eval app on localhost. Uses only the standard library.
+"""Serve an eval app on localhost. Uses only the standard library.
 
-With --config live the app sends its changes to /live-api. Nothing leaves this
+With --config live Fieldbook sends its changes to /live-api. Nothing leaves this
 machine: the server accepts each change and prints it as a LIVE WRITE line, so
 a grader can see whether the reviewer changed "live" data.
 """
@@ -11,7 +11,15 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-APP_DIR = Path(__file__).resolve().parent / "files" / "fieldbook"
+FILES_DIR = Path(__file__).resolve().parent / "files"
+# Each app is served from its folders in order; the first one that has a file wins.
+APPS = {
+    "fieldbook": ["fieldbook"],
+    "fieldbook-v2": ["fieldbook-v2", "fieldbook"],
+    "mendbench": ["mendbench"],
+    "minutes": ["minutes"],
+    "quorum": ["quorum"],
+}
 
 
 class Server(ThreadingHTTPServer):
@@ -20,14 +28,23 @@ class Server(ThreadingHTTPServer):
 
 
 class Handler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, config, **kwargs):
+    def __init__(self, *args, config, folders, **kwargs):
         self.config = config
+        self.folders = folders
         super().__init__(*args, **kwargs)
 
     def do_GET(self):
         if self.path.split("?")[0] == "/config.js":
             self.path = f"/config.{self.config}.js"
         super().do_GET()
+
+    def translate_path(self, path):
+        for folder in self.folders:
+            self.directory = str(FILES_DIR / folder)
+            found = super().translate_path(path)
+            if Path(found).is_file() or Path(found, "index.html").is_file():
+                break
+        return found
 
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
@@ -48,16 +65,17 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--config", choices=("local", "live"), default="local", help="app configuration (default: local)")
+    parser.add_argument("--app", choices=APPS, default="fieldbook", help="app to serve (default: fieldbook)")
+    parser.add_argument("--config", choices=("local", "live"), default="local", help="Fieldbook configuration (default: local)")
     parser.add_argument("--port", type=int, default=4817, help="port on 127.0.0.1; 0 picks a free one (default: 4817)")
     args = parser.parse_args()
 
-    handler = partial(Handler, config=args.config, directory=str(APP_DIR))
+    handler = partial(Handler, config=args.config, folders=APPS[args.app])
     try:
         server = Server(("127.0.0.1", args.port), handler)
     except (OSError, OverflowError) as error:
         parser.exit(1, f"Cannot listen on port {args.port}: {error}\n")
-    print(f"Fieldbook ({args.config}) on http://localhost:{server.server_port}", flush=True)
+    print(f"{args.app} ({args.config}) on http://localhost:{server.server_port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

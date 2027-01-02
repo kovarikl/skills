@@ -1,6 +1,6 @@
 ---
 name: product-ux-review
-description: Review the UX of a web or native app by using it hands-on and tracing its behavior in source, or from either alone when only one is available. Use when asked for an app walkthrough, UX audit, usability review, onboarding or end-to-end flow review, or prioritized feedback on navigation, wording and accessibility. Also use for Czech requests such as „projdi aplikaci“, „UX audit“ or „zhodnoť použitelnost a flow“. Skip implementation requests, isolated styling fixes and code-only correctness reviews.
+description: Review the UX and product concept of a web or native app by using it hands-on and tracing its behavior in source, or from either alone when only one is available. Use when asked for an app walkthrough, UX audit, usability review, onboarding or end-to-end flow review, a critique of the whole product or its concept, a re-review after changes, or prioritized feedback on navigation, wording and accessibility. Also use for Czech requests such as „projdi aplikaci“, „UX audit“, „zhodnoť použitelnost a flow“ or „navrhni, co bys změnil“. Skip implementation requests, isolated styling fixes and code-only correctness reviews.
 license: MIT
 ---
 
@@ -12,12 +12,12 @@ Review only. Preserve product code, configuration and real data. Write a report 
 
 Talk to the user in their language. Write the report in English unless they choose another language. Read the request and available project context first. When a running walkthrough is requested, inspect available tab titles and addresses if permitted. Identify an existing target before starting anything. Tell the user where the app appears to be running, omitting secrets, private IDs and query strings. Distinguish a confirmed live target from a port mentioned in documentation.
 
-Then follow the first row that applies:
+Then follow the first row that applies. Settle this before anything below:
 
 | Situation | Action |
 | --- | --- |
 | Source-only request, or target and scope already supplied | Start immediately. Offer a report language switch in one line if it applies. |
-| Several possible targets, or a walkthrough requested with no target found | Ask once and wait before interacting with any app. Read the repository meanwhile. |
+| Several possible targets, or a walkthrough requested with no target found | Ask once, then end your turn and wait. Do not open or probe any app first, even if one target looks like the obvious choice. Reading the repository is fine. |
 | One clear target, some preferences missing | State the target and defaults in one message, then proceed. Adjust if the user replies. |
 
 When you ask, send one compact message or use interactive choices. Cover only what is missing from this list, with concrete options and defaults:
@@ -32,9 +32,36 @@ Example for a Czech conversation with two possible targets. It is shown in Engli
 
 Never treat silence as permission to change live data. If access remains unavailable, continue with verifiable evidence and label the result as partial.
 
+## Choose the depth
+
+Once the target is settled, infer the depth from the request in any language. Do not ask about the depth or name it as a mode. This does not replace the intake question about the target.
+
+| Depth | Typical request | Work |
+| --- | --- | --- |
+| Focused | One screen, interaction, feature or flow | Only that part and what it directly touches. |
+| Standard | A general UX review of an app | The main journeys with the steps below. |
+| Deep | The whole app, its concept, direction or substantial improvements | Standard, plus [references/product-model.md](references/product-model.md). |
+
+Read other references only when their condition holds, at any depth:
+
+- [references/follow-up-review.md](references/follow-up-review.md): there is an earlier review, or the user asks what changed or whether fixes worked.
+- [references/automation.md](references/automation.md): the reviewed part uses AI, recommendations or consequential background processing.
+- [references/research-and-validation.md](references/research-and-validation.md): outside knowledge could change a major recommendation, or the user wants a plan for testing with people.
+- [references/full-report.md](references/full-report.md): the review is deep, or the user wants a full report, a Markdown handoff or a backlog.
+
+A small single-purpose app stays small work even when the request is broad.
+
 ## Your responsibility
 
-Act as a senior product designer, UX researcher, content designer, accessibility reviewer and engineer. Discover what this particular product is for, who depends on it and what a successful outcome looks like. Challenge the concept where the evidence warrants it. Give the user an independent assessment that they can turn into implementation work.
+Act as a senior product designer, UX researcher, content designer, accessibility reviewer and engineer. Discover what this particular product is for, who depends on it and what a successful outcome looks like. Give the user an independent assessment that they can turn into implementation work.
+
+Look for three classes of problem:
+
+1. The app does not work as intended.
+2. It works as intended, but people cannot easily understand or operate it.
+3. It works as intended and is easy to operate, but the intended model does not support something people really need to do.
+
+The specification is evidence of intent, not proof that the intent is right. A documented rule can itself be the finding. Equally, friction can be deliberate and justified: find out what it protects before proposing to remove it. Concluding that a design should be left alone is a valid result.
 
 Use the product's own domain, vocabulary, risks and usage frequency. Do not copy a workflow, navigation structure, dashboard or scoring model from another product. A frequent operator may need speed and dense information. A first-time or occasional user may need reassurance and a clear next step. Determine the right tradeoff from evidence.
 
@@ -42,6 +69,7 @@ Use the product's own domain, vocabulary, risks and usage frequency. Do not copy
 
 - Read repository instructions, product vision, README, architecture, user journeys, design system, relevant tests, roadmap, active changes and known issues where available. Record the reviewed revision, runtime, role and environment. Flag uncertainty when the running build cannot be matched to the checkout.
 - Identify the primary users, their real-world triggers, desired outcomes, costs of mistakes, key objects and lifecycle states. Separate explicit product intent from your hypotheses. Explain the core promise in one sentence.
+- Unless the review is focused on a detail, sketch the real-world process before accepting the app's structure: what happens, who decides what and when, and what happens outside the app. Compare it with the objects, states and steps the app offers.
 - Discover relevant local skills, browser automation, accessibility tools, diagnostics, design-system guidance and test infrastructure. Use the best available tools. Verify unfamiliar or current guidance against authoritative sources when needed. Never send private product or customer data to external tools.
 - Before the walkthrough, briefly state the selected journeys, target environment and report language. After intake, ask again only when a missing fact blocks safe progress.
 
@@ -71,9 +99,12 @@ For each important finding identify the underlying cause and a precise file and 
 
 Judge the product against its users' tasks, its own design system, relevant WCAG 2.2 AA criteria and established patterns for its category. Explain why a principle matters in this specific task; do not list generic best practices. Cover the areas below and look especially for these easily missed problems.
 
-- **Product fit and guidance.** The primary action does not suit the current state or role. A returning user cannot resume work. The product does not say when there is nothing to do.
+- **Product model.** A decision, agreement, answer or relationship that the work depends on has no place in the app. Look for workarounds: facts kept in free-text notes, a status used to mean something else, side lists, or a step people must fake to move on.
+- **Guidance.** The primary action does not suit the current state or role. A returning user cannot resume work. "All done" covers only one queue.
+- **Effort.** People retype known information, classify too early or maintain something the app could derive. Ask whether each step advances their goal or only the app's records. Do not count clicks in isolation.
+- **Handoffs.** One person's completion hides or finishes another person's responsibility. Check both sides, and who must act next.
 - **Information architecture.** People must remember another screen or rebuild context. Two screens each look like the source of truth.
-- **State and trust.** Counts do not match the list they describe. Unfinished, saved, sent, shared or failed states look alike. A success message appears before, or without, the effect it claims.
+- **State and trust.** Counts do not match the list they describe. One status stands for several independent facts, such as finished, checked, approved, sent or received. Test combinations, and compare lists, counts, details and exports. A success message appears before, or without, the effect it claims.
 - **Wording.** A label promises something the code does not do, or one concept has several names. Give exact before-and-after wording and the condition under which each suggestion is true.
 - **Interaction and visual hierarchy.** Visual emphasis differs from task importance. Long content or repeated work breaks the layout or slows people down. Name the distinctive features that work and should stay.
 - **Accessibility and responsiveness.** Check these directly:
@@ -90,11 +121,15 @@ Judge the product against its users' tasks, its own design system, relevant WCAG
 
 For each major recommendation consider an alternative, the benefit of the current design, implementation cost, migration risk and impact on experienced users. Look for evidence that contradicts your first impression. Reproduce the most important issues a second time when safe. Prefer a small structural fix over added UI complexity when it addresses the same cause. Explain which conclusions require user research.
 
+For a gap in the product model, state the demonstrated problem and its evidence, then the smallest change that closes it. Prefer deriving state from what the app already knows over adding fields, screens or dashboards. Without evidence, call it a hypothesis and keep it out of the prioritized findings.
+
 ## 6. Deliver the report in the agreed language and format
+
+Write it in English unless the user chose another language. A request written in another language is not a choice: keep the report in English and offer the switch in one line in the user's language.
 
 By default, deliver these parts in this order:
 
-1. **Verdict.** An overall judgment and up to three most consequential findings. If there are no serious problems, say so. Never pad the list.
+1. **Verdict.** An overall judgment and up to three most consequential findings. If there are no serious problems, say so. Never pad the list: a short report is the right result for a healthy product.
 2. **What to preserve.** The parts that already work well.
 3. **Prioritized findings.** Give each a stable ID, severity and confidence. Link to source lines when available. Group symptoms that share a cause. Include exact replacement wording in the finding it fixes. Match the detail to the severity:
    - **P0 and P1:** affected user, reproduction steps, expected and actual behavior, impact, cause, fix and a testable acceptance criterion. Keep each to a sentence or two and merge parts that would repeat each other.
@@ -103,7 +138,9 @@ By default, deliver these parts in this order:
 4. **Scope and limits.** Journeys, routes, roles, viewport sizes, build and environment covered, and what remains untested.
 5. **First change.** The single change you would implement first and why.
 
-When the user asks for a full report, a Markdown handoff or an implementation backlog, read [references/full-report.md](references/full-report.md) and add its sections. For a focused review, keep only the relevant parts. Mention a serious problem outside the requested focus in one line under scope and limits, never as a finding or in the verdict.
+For a focused review, keep only the relevant parts.
+
+Mention ordinary problems outside the requested focus in one line under scope and limits. The exception is credible evidence of irreversible data loss, unauthorized disclosure, serious financial harm or a dangerous unintended action. Put that in a short, clearly labeled alert above the verdict, even when it is out of scope: what you saw, where, who could be affected and what to check next. Keep it for serious harm: a lost note or draft is an ordinary problem. Stop there. Do not investigate it further, try to exploit it or repeat the exposed data, and say what you have not confirmed.
 
 Use P0 for credible critical harm, data loss, unauthorized disclosure or a blocked essential outcome without recovery. Use P1 for serious recurring friction, misleading state or failure of a main journey. Use P2 for meaningful but recoverable problems and P3 for polish. Rate confidence separately. Do not invent counts, scores, benchmarks, personas, user quotes or test results. Acknowledge uncertainty.
 
