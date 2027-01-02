@@ -6,6 +6,7 @@ Notable changes to this project are documented here. The format is based on [Kee
 
 ### Added
 
+- `product-ux-review` skill for hands-on and source-backed UX reviews, from a single flow to the whole product concept, including follow-up reviews.
 - Repository structure for independently installable Agent Skills.
 - Skill validation with the official reference validator, run locally and in GitHub Actions.
 - Conventions for behavioral evaluations and script tests.

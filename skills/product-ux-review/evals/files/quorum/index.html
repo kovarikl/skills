@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Votes · Quorum</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header><strong>Quorum</strong></header>
+    <main id="main">
+      <h1>Member votes</h1>
+      <section aria-labelledby="open-title">
+        <h2 id="open-title">Open</h2>
+        <p>Results stay hidden until a vote is closed, so that early totals cannot influence anyone.</p>
+        <div id="open"></div>
+      </section>
+      <section aria-labelledby="closed-title">
+        <h2 id="closed-title">Closed</h2>
+        <div id="closed"></div>
+      </section>
+    </main>
+    <p id="status" role="status"></p>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <script src="store.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
